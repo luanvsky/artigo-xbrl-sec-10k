@@ -60,11 +60,11 @@
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
+\usepackage{graphicx}
+\newcommand{\codecell}[1]{#1}
+
 \author{}
 \date{}
-
-\newcommand{\codecell}[1]{#1}
-\usepackage{graphicx}
 
 \begin{document}
 
@@ -322,7 +322,15 @@ ocorreu.
 
 \subsection{3. Método de Pesquisa}\label{muxe9todo-de-pesquisa}
 
-\subsubsection{3.1 Objetivo do estudo}\label{objetivo-do-estudo}
+Este estudo segue o roteiro de experimento definido por Colaço Junior e
+Colaco (2026), estruturando as atividades a partir da \textbf{Definição
+do Objetivo} em diante. O desenho experimental adota a estrutura
+Goal--Question--Metric (GQM) e incorpora as práticas de validação de
+instrumento recomendadas pela engenharia de software empírica (Basili et
+al., 1996; Colaço Júnior, 2025, cap. 8).
+
+\subsubsection{3.1 Definição do
+Objetivo}\label{definiuxe7uxe3o-do-objetivo}
 
 O estudo segue a estrutura Goal--Question--Metric:
 
@@ -341,7 +349,9 @@ O estudo segue a estrutura Goal--Question--Metric:
   \textbf{No contexto de} formulários 10-K
 \end{itemize}
 
-\subsubsection{3.2 Perguntas de pesquisa e
+\subsubsection{3.2 Planejamento}\label{planejamento}
+
+\paragraph{3.2.1 Perguntas de pesquisa e
 hipóteses}\label{perguntas-de-pesquisa-e-hipuxf3teses}
 
 Quatro perguntas de pesquisa e quatro hipóteses foram fixadas
@@ -385,7 +395,7 @@ das estimativas e de seus intervalos, e não por teste de significância.
 H3 e H4 são critérios de validação do instrumento: se falharem, a
 medição em si não é confiável.
 
-\subsubsection{3.3 Amostra}\label{amostra}
+\paragraph{3.2.2 Amostra}\label{amostra}
 
 \begin{itemize}
 \tightlist
@@ -415,7 +425,7 @@ medição em si não é confiável.
   falhas transitórias em vez de descartar formulários.
 \end{itemize}
 
-\subsubsection{3.4 Instrumento}\label{instrumento}
+\paragraph{3.2.3 Instrumento}\label{instrumento}
 
 \textbf{Quadro 3.2.} Configuração do instrumento de validação.
 
@@ -446,7 +456,7 @@ dos pacotes, logs e as duas repetições de cada formulário são
 registrados no manifesto, de modo que a configuração exata pode ser
 reconstruída.
 
-\subsubsection{3.5 Piloto}\label{piloto}
+\paragraph{3.2.4 Piloto}\label{piloto}
 
 \begin{itemize}
 \tightlist
@@ -471,7 +481,19 @@ reconstruída.
   \texttt{piloto\_SEC/manifest.json}.
 \end{itemize}
 
-\subsubsection{3.6 Análise dos dados}\label{anuxe1lise-dos-dados}
+\subsubsection{3.3 Operação}\label{operauxe7uxe3o}
+
+A execução do experimento compreendeu a validação dupla de cada
+formulário da amostra principal com o Arelle 2.45.3 configurado conforme
+o Quadro 3.2. Cada formulário foi processado duas vezes
+consecutivamente, gerando 200 execuções no total. A ativação dos três
+plugins (EFM, SEC Inline Transforms, Xule/DQCRT) foi confirmada pelo
+próprio log de validação em todas as execuções. Os pacotes XBRL
+originais, os logs brutos e os manifestos com hashes SHA-256 foram
+preservados para reprodutibilidade.
+
+\subsubsection{3.4 Análise e
+Interpretação}\label{anuxe1lise-e-interpretauxe7uxe3o}
 
 \begin{itemize}
 \tightlist
@@ -508,6 +530,16 @@ reconstruída.
   \textbf{Análise de sensibilidade:} planejada com o perfil \texttt{efm}
   em subamostra. Não foi executada e é declarada como limitação.
 \end{itemize}
+
+\subsubsection{3.5 Embalagem e
+Comunicação}\label{embalagem-e-comunicauxe7uxe3o}
+
+Os resultados são apresentados em tabelas com intervalos de confiança,
+figuras resumindo a distribuição de classes e texto narrativo que
+conecta as evidências às perguntas de pesquisa e hipóteses. Todos os
+artefatos computacionais (pipelines, manifestos, planilhas de
+codificação, guia do codificador) são disponibilizados conforme a Seção
+7, permitindo auditoria completa e replicação independente.
 
 \subsection{4. Resultados}\label{resultados}
 
@@ -878,28 +910,53 @@ base das afirmações substantivas deste artigo.
 
 \subsection{6. Ameaças à Validade}\label{ameauxe7as-uxe0-validade}
 
+As ameaças são organizadas conforme a divisão macro da metodologia
+científica (construto, interna, conclusão e externa), seguindo a
+estrutura recomendada por Basili et al.~(1996) e Colaço Júnior (2025,
+cap. 8).
+
+\subsubsection{6.1 Validade de
+Construção}\label{validade-de-construuxe7uxe3o}
+
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Validade de construção:} achados EFM/Xule são proxies de
+  \textbf{Achados como proxies:} achados EFM/Xule são proxies de
   problemas acionados por regra, e não de defeitos contábeis de
   referência. A classificação foi feita no nível do tipo de mensagem, o
   que assume que uma regra sempre descreve o mesmo tipo de problema; o
   piloto sustentou essa suposição em dez formulários.
 \item
-  \textbf{Validade interna:} os resultados dependem do Arelle 2.45.3,
-  das versões registradas do EFM e dos plugins e das regras de
+  \textbf{Unidade de análise:} a decisão de codificar no nível do tipo
+  de mensagem (30 unidades) em vez do nível da ocorrência (10.764
+  unidades) evita inflar artificialmente a concordância, mas reduz o
+  número de unidades para a estimação do kappa.
+\end{itemize}
+
+\subsubsection{6.2 Validade Interna}\label{validade-interna}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Configuração do instrumento:} os resultados dependem do Arelle
+  2.45.3, das versões registradas do EFM e dos plugins e das regras de
   normalização e deduplicação. O resultado de repetibilidade se aplica
   apenas à configuração testada.
 \item
-  \textbf{Validade externa:} a amostra cobre 100 formulários 10-K da SEC
-  do primeiro trimestre de 2026; não sustenta generalização para outros
-  tipos de formulário, períodos, validadores ou jurisdições. Quatro
-  códigos concentrados em três formulários respondem por 60,0\% das
-  observações, de modo que as proporções por ocorrência são sensíveis a
-  poucas submissões.
+  \textbf{Determinismo do validador:} a normalização removeu variação
+  mecânica de ordenação (membros de conjuntos, enumerações de
+  conceitos). Uma comparação ingênua de hashes brutos teria reportado
+  determinismo menor; a inspeção confirmou que códigos, severidade e
+  referências eram idênticos.
+\end{itemize}
+
+\subsubsection{6.3 Validade de
+Conclusão}\label{validade-de-conclusuxe3o}
+
+\begin{itemize}
+\tightlist
 \item
-  \textbf{Validade de conclusão:} o kappa foi estimado em 30 tipos de
+  \textbf{Estimação do kappa:} o kappa foi estimado em 30 tipos de
   mensagem, e não em 10.764 ocorrências. A estimativa descreve,
   portanto, a confiabilidade das regras de classificação, e seu
   intervalo é amplo porque o número de unidades codificadas é pequeno.
@@ -910,6 +967,20 @@ base das afirmações substantivas deste artigo.
   o que indica respostas reutilizadas. Esse par não foi usado para
   reportar kappa; a confiabilidade foi estimada nas planilhas de códigos
   descritas na Seção 4.3.
+\end{itemize}
+
+\subsubsection{6.4 Validade Externa}\label{validade-externa}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Escopo da amostra:} a amostra cobre 100 formulários 10-K da
+  SEC do primeiro trimestre de 2026; não sustenta generalização para
+  outros tipos de formulário, períodos, validadores ou jurisdições.
+\item
+  \textbf{Concentração de observações:} quatro códigos concentrados em
+  três formulários respondem por 60,0\% das observações, de modo que as
+  proporções por ocorrência são sensíveis a poucas submissões.
 \item
   \textbf{Escopo da análise de sensibilidade:} a comparação planejada
   com o perfil \texttt{efm} (não bloqueante) não foi executada. Os
@@ -1025,6 +1096,19 @@ and research challenge. \textbf{Journal of Emerging Technologies in
 Accounting}, v. 3, n.~1, p.~97--116, 2006. DOI:
 10.2308/jeta.2006.3.1.97.
 
+BASILI, V. R.; CALDIERA, G.; ROMBACH, H. D. The Goal Question Metric
+approach. In: \textbf{Encyclopedia of Software Engineering}, v. 1,
+p.~528--532, 1994.
+
+BASILI, V. R.; SELBY, R. W.; HUTCHENS, D. H. Experimentation in software
+engineering. \textbf{IEEE Transactions on Software Engineering}, v. 12,
+n.~7, p.~733--743, 1986.
+
+BASILI, V. R. The role of experimentation in software engineering: Past,
+current, future. In: \textbf{Proceedings of the 18th International
+Conference on Software Engineering (ICSE 1996)}, p.~442--449, 1996. DOI:
+10.1109/ICSE.1996.493416.
+
 BOVEE, M.; ETTREDGE, M. L.; SRIVASTAVA, R. P.; VASARHELYI, M. A. Does
 the year 2000 XBRL taxonomy accommodate current business
 financial-reporting practice? \textbf{Journal of Information Systems},
@@ -1034,6 +1118,16 @@ CORDERY, C. J.; FOWLER, C. J.; MUSTAFA, K. A solution looking for a
 problem: Factors associated with the non-adoption of XBRL.
 \textbf{British Accounting Review}, v. 51, n.~1, p.~49--59, 2019. DOI:
 10.1016/j.bar.2018.09.002.
+
+COLAÇO JÚNIOR, M. \textbf{IA para a Galera Toda: Agentes e Inovação
+Experimental Sem Código}. Amazon Publishing, 2025. ISBN
+978-65-01-24603-1. Capítulo 8.
+
+COLACO JUNIOR, M.; COLACO, M. Evaluation of a process for the
+experimental development of data mining, AI, and data science
+applications aligned with the strategic planning. \textbf{ResearchGate},
+2026. Disponível em:
+https://www.researchgate.net/publication/365842363\_EVALUATION\_OF\_A\_PROCESS\_FOR\_THE\_EXPERIMENTAL\_DEVELOPMENT\_OF\_DATA\_MINING\_AI\_AND\_DATA\_SCIENCE\_APPLICATIONS\_ALIGNED\_WITH\_THE\_STRATEGIC\_PLANNING.
 
 DEBRECENY, R.; FELDEN, C.; OCHOCKI, B.; PIECHOCKI, M.; PIECHOCKI, R.
 XBRL for interactive data: Engineering the information value chain.

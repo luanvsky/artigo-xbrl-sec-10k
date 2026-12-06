@@ -188,7 +188,13 @@ artefatos resultantes contêm depois que a adoção ocorreu.
 
 ## 3. Método de Pesquisa
 
-### 3.1 Objetivo do estudo
+Este estudo segue o roteiro de experimento definido por Colaço Junior e Colaco
+(2026), estruturando as atividades a partir da **Definição do Objetivo** em
+diante. O desenho experimental adota a estrutura Goal–Question–Metric (GQM) e
+incorpora as práticas de validação de instrumento recomendadas pela engenharia de
+software empírica (Basili et al., 1996; Colaço Júnior, 2025, cap. 8).
+
+### 3.1 Definição do Objetivo
 
 O estudo segue a estrutura Goal–Question–Metric:
 
@@ -198,7 +204,9 @@ O estudo segue a estrutura Goal–Question–Metric:
 - **Da perspectiva de** pesquisadores de engenharia de software empírica
 - **No contexto de** formulários 10-K
 
-### 3.2 Perguntas de pesquisa e hipóteses
+### 3.2 Planejamento
+
+#### 3.2.1 Perguntas de pesquisa e hipóteses
 
 Quatro perguntas de pesquisa e quatro hipóteses foram fixadas previamente no
 protocolo experimental.
@@ -221,7 +229,7 @@ estimativas e de seus intervalos, e não por teste de significância. H3 e H4 s�
 critérios de validação do instrumento: se falharem, a medição em si não é
 confiável.
 
-### 3.3 Amostra
+#### 3.2.2 Amostra
 
 - **Fonte e formulário:** SEC Financial Statement Data Set, submissões 10-K.
 - **Piloto instrumental concluído:** SEC 2026 Q2; 570 registros elegíveis no
@@ -239,7 +247,7 @@ confiável.
   download identificado, que repete falhas transitórias em vez de descartar
   formulários.
 
-### 3.4 Instrumento
+#### 3.2.3 Instrumento
 
 **Quadro 3.2.** Configuração do instrumento de validação.
 
@@ -261,7 +269,7 @@ realmente executaram. Commits dos plugins, hashes dos pacotes, logs e as duas
 repetições de cada formulário são registrados no manifesto, de modo que a
 configuração exata pode ser reconstruída.
 
-### 3.5 Piloto
+#### 3.2.4 Piloto
 
 - Dez submissões validadas duas vezes (20 execuções); EFM, SEC Inline Transforms
   e Xule/DQCRT confirmados em 20/20.
@@ -276,7 +284,17 @@ configuração exata pode ser reconstruída.
 - Detalhes em `Relatorio_Piloto_SEC_2026Q2.md`,
   `Codebook_Classificacao_XBRL_v0.1.md` e `piloto_SEC/manifest.json`.
 
-### 3.6 Análise dos dados
+### 3.3 Operação
+
+A execução do experimento compreendeu a validação dupla de cada formulário da
+amostra principal com o Arelle 2.45.3 configurado conforme o Quadro 3.2. Cada
+formulário foi processado duas vezes consecutivamente, gerando 200 execuções no
+total. A ativação dos três plugins (EFM, SEC Inline Transforms, Xule/DQCRT) foi
+confirmada pelo próprio log de validação em todas as execuções. Os pacotes XBRL
+originais, os logs brutos e os manifestos com hashes SHA-256 foram preservados
+para reprodutibilidade.
+
+### 3.4 Análise e Interpretação
 
 - **Unidade de análise:** uma ocorrência de fato ou de referência de esquema no
   log, deduplicada por accession, código de mensagem, conceito da regra, QName do
@@ -298,6 +316,15 @@ configuração exata pode ser reconstruída.
   intervalos; H3 e H4 são critérios binários de validação do instrumento.
 - **Análise de sensibilidade:** planejada com o perfil `efm` em subamostra. Não
   foi executada e é declarada como limitação.
+
+### 3.5 Embalagem e Comunicação
+
+Os resultados são apresentados em tabelas com intervalos de confiança, figuras
+resumindo a distribuição de classes e texto narrativo que conecta as evidências
+às perguntas de pesquisa e hipóteses. Todos os artefatos computacionais
+(pipelines, manifestos, planilhas de codificação, guia do codificador) são
+disponibilizados conforme a Seção 7, permitindo auditoria completa e replicação
+independente.
 
 ## 4. Resultados
 
@@ -600,19 +627,35 @@ independente, é a base das afirmações substantivas deste artigo.
 
 ## 6. Ameaças à Validade
 
-- **Validade de construção:** achados EFM/Xule são proxies de problemas acionados
+As ameaças são organizadas conforme a divisão macro da metodologia científica
+(construto, interna, conclusão e externa), seguindo a estrutura recomendada por
+Basili et al. (1996) e Colaço Júnior (2025, cap. 8).
+
+### 6.1 Validade de Construção
+
+- **Achados como proxies:** achados EFM/Xule são proxies de problemas acionados
   por regra, e não de defeitos contábeis de referência. A classificação foi feita
   no nível do tipo de mensagem, o que assume que uma regra sempre descreve o mesmo
   tipo de problema; o piloto sustentou essa suposição em dez formulários.
-- **Validade interna:** os resultados dependem do Arelle 2.45.3, das versões
-  registradas do EFM e dos plugins e das regras de normalização e deduplicação. O
-  resultado de repetibilidade se aplica apenas à configuração testada.
-- **Validade externa:** a amostra cobre 100 formulários 10-K da SEC do primeiro
-  trimestre de 2026; não sustenta generalização para outros tipos de formulário,
-  períodos, validadores ou jurisdições. Quatro códigos concentrados em três
-  formulários respondem por 60,0% das observações, de modo que as proporções por
-  ocorrência são sensíveis a poucas submissões.
-- **Validade de conclusão:** o kappa foi estimado em 30 tipos de mensagem, e não
+- **Unidade de análise:** a decisão de codificar no nível do tipo de mensagem
+  (30 unidades) em vez do nível da ocorrência (10.764 unidades) evita inflar
+  artificialmente a concordância, mas reduz o número de unidades para a estimação
+  do kappa.
+
+### 6.2 Validade Interna
+
+- **Configuração do instrumento:** os resultados dependem do Arelle 2.45.3, das
+  versões registradas do EFM e dos plugins e das regras de normalização e
+  deduplicação. O resultado de repetibilidade se aplica apenas à configuração
+  testada.
+- **Determinismo do validador:** a normalização removeu variação mecânica de
+  ordenação (membros de conjuntos, enumerações de conceitos). Uma comparação
+  ingênua de hashes brutos teria reportado determinismo menor; a inspeção
+  confirmou que códigos, severidade e referências eram idênticos.
+
+### 6.3 Validade de Conclusão
+
+- **Estimação do kappa:** o kappa foi estimado em 30 tipos de mensagem, e não
   em 10.764 ocorrências. A estimativa descreve, portanto, a confiabilidade das
   regras de classificação, e seu intervalo é amplo porque o número de unidades
   codificadas é pequeno.
@@ -621,6 +664,15 @@ independente, é a base das afirmações substantivas deste artigo.
   textos de justificativa idênticos nas 198 linhas, o que indica respostas
   reutilizadas. Esse par não foi usado para reportar kappa; a confiabilidade foi
   estimada nas planilhas de códigos descritas na Seção 4.3.
+
+### 6.4 Validade Externa
+
+- **Escopo da amostra:** a amostra cobre 100 formulários 10-K da SEC do primeiro
+  trimestre de 2026; não sustenta generalização para outros tipos de formulário,
+  períodos, validadores ou jurisdições.
+- **Concentração de observações:** quatro códigos concentrados em três
+  formulários respondem por 60,0% das observações, de modo que as proporções por
+  ocorrência são sensíveis a poucas submissões.
 - **Escopo da análise de sensibilidade:** a comparação planejada com o perfil
   `efm` (não bloqueante) não foi executada. Os achados reportados descrevem,
   portanto, apenas a configuração bloqueante, e o estudo não pode afirmar quantos
@@ -706,6 +758,17 @@ BALDWIN, A. A.; BROWN, C. E.; TRINKLE, B. S. XBRL: An impacts framework and
 research challenge. **Journal of Emerging Technologies in Accounting**, v. 3,
 n. 1, p. 97–116, 2006. DOI: 10.2308/jeta.2006.3.1.97.
 
+BASILI, V. R.; CALDIERA, G.; ROMBACH, H. D. The Goal Question Metric approach.
+In: **Encyclopedia of Software Engineering**, v. 1, p. 528–532, 1994.
+
+BASILI, V. R.; SELBY, R. W.; HUTCHENS, D. H. Experimentation in software
+engineering. **IEEE Transactions on Software Engineering**, v. 12, n. 7,
+p. 733–743, 1986.
+
+BASILI, V. R. The role of experimentation in software engineering: Past,
+current, future. In: **Proceedings of the 18th International Conference on
+Software Engineering (ICSE 1996)**, p. 442–449, 1996. DOI: 10.1109/ICSE.1996.493416.
+
 BOVEE, M.; ETTREDGE, M. L.; SRIVASTAVA, R. P.; VASARHELYI, M. A. Does the year
 2000 XBRL taxonomy accommodate current business financial-reporting practice?
 **Journal of Information Systems**, v. 16, n. 2, p. 165–182, 2002.
@@ -714,6 +777,14 @@ DOI: 10.2308/jis.2002.16.2.165.
 CORDERY, C. J.; FOWLER, C. J.; MUSTAFA, K. A solution looking for a problem:
 Factors associated with the non-adoption of XBRL. **British Accounting Review**,
 v. 51, n. 1, p. 49–59, 2019. DOI: 10.1016/j.bar.2018.09.002.
+
+COLAÇO JÚNIOR, M. **IA para a Galera Toda: Agentes e Inovação Experimental Sem
+Código**. Amazon Publishing, 2025. ISBN 978-65-01-24603-1. Capítulo 8.
+
+COLACO JUNIOR, M.; COLACO, M. Evaluation of a process for the experimental
+development of data mining, AI, and data science applications aligned with the
+strategic planning. **ResearchGate**, 2026. Disponível em:
+https://www.researchgate.net/publication/365842363_EVALUATION_OF_A_PROCESS_FOR_THE_EXPERIMENTAL_DEVELOPMENT_OF_DATA_MINING_AI_AND_DATA_SCIENCE_APPLICATIONS_ALIGNED_WITH_THE_STRATEGIC_PLANNING.
 
 DEBRECENY, R.; FELDEN, C.; OCHOCKI, B.; PIECHOCKI, M.; PIECHOCKI, R. XBRL for
 interactive data: Engineering the information value chain. **International
