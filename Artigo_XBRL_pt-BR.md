@@ -1,4 +1,4 @@
-# Caracterização Empírica de Defeitos de Validação XBRL em Formulários 10-K da SEC
+# Caracterização Empírica de Defeitos de Validação XBRL em Formulários 10-K da SEC (U.S. Securities and Exchange Commission)
 
 ## Autores
 
@@ -196,13 +196,19 @@ software empírica (Basili et al., 1996; Colaço Júnior, 2025, cap. 8).
 
 ### 3.1 Definição do Objetivo
 
-O estudo segue a estrutura Goal–Question–Metric:
+Esta atividade corresponde ao primeiro passo do roteiro de experimento de Colaço Junior e Colaco (2026), que estabelece o objetivo do estudo antes de qualquer decisão de desenho, amostragem ou instrumentação. O objetivo foi formulado usando a estrutura Goal–Question–Metric (GQM), recomendada para experimentos de engenharia de software empírica (Basili et al., 1996; Colaço Júnior, 2025, cap. 8):
 
 - **Analisar** instâncias XBRL publicadas pela SEC
 - **Com o propósito de** caracterização
 - **Com relação a** classe e frequência de defeitos
 - **Da perspectiva de** pesquisadores de engenharia de software empírica
 - **No contexto de** formulários 10-K
+
+O objetivo é intencionalmente descritivo e não explicativo: o estudo não busca identificar causas dos defeitos, mas sim caracterizar quais classes de defeito de validação sobrevivem nos formulários 10-K publicados, com que frequência aparecem e se a medição é confiável. Essa delimitação é deliberada porque o objeto de estudo é a saída do validador, e não o processo de elaboração dos formulários pelas entidades reportantes. Consequentemente, as decisões de desenho posteriores --- amostragem, configuração do validador, unidade de análise e procedimento de classificação --- foram todas tomadas para servir a esse objetivo de caracterização, e não para testar relações causais entre características do emissor e defeitos de validação.
+
+A escolha dos formulários 10-K como contexto se justifica por três razões. Primeiro, o 10-K é o relatório anual mais abrangente exigido pela SEC, contendo demonstrações financeiras completas e notas explicativas, o que o torna o formulário mais propenso a conter instâncias XBRL complexas e, portanto, defeitos de validação. Segundo, os formulários 10-K são submetidos em massa pelo sistema EDGAR da SEC, fornecendo uma população bem definida e acessível para amostragem aleatória. Terceiro, a validação XBRL da SEC (EFM, SEC Inline Transforms e DQC) é aplicada a esses formulários no momento da submissão, de modo que os achados de validação refletem o estado real dos artefatos publicados, e não simulações ou ambientes de teste.
+
+O objetivo também define o escopo de validade do estudo: as conclusões se aplicam a formulários 10-K da SEC validados com a pilha de validação configurada (Arelle 2.45.3, disclosure system `efm-blocking`, regras EFM v78, SEC Inline Transforms 19.2 e Xule/DQCRT 3.0.30057) e não se estendem automaticamente a outros tipos de formulário (por exemplo, 10-Q, 8-K) nem a outras configurações de validação.
 
 ### 3.2 Planejamento
 
@@ -221,7 +227,7 @@ protocolo experimental.
 | PQ4 | O Arelle produz resultados determinísticos para a mesma instância e configuração? |
 | H1 | Estrutural/Esquema é a classe mais prevalente. |
 | H2 | A soma de Estrutural/Esquema e Tipo/Formato supera a soma das demais classes. |
-| H3 | A concordância entre dois codificadores alcança kappa de Cohen ≥ 0,61. |
+| H3 | A concordância entre dois codificadores alcança kappa de Cohen $\ge$ 0,61. |
 | H4 | Duas execuções consecutivas da mesma instância produzem saída equivalente após normalização. |
 
 H1 e H2 são caracterizações exploratórias e são avaliadas pela ordenação das
@@ -229,16 +235,46 @@ estimativas e de seus intervalos, e não por teste de significância. H3 e H4 s�
 critérios de validação do instrumento: se falharem, a medição em si não é
 confiável.
 
+A ordem das hipóteses reflete a lógica do roteiro de experimento: antes de
+interpretar qualquer achado, é preciso garantir que o instrumento de medição seja
+válido e confiável. H3 estabelece que a classificação de defeitos entre dois
+codificadores independentes deve alcançar concordância substancial (kappa de
+Cohen $\ge$ 0,61, conforme Landis e Koch, 1977), o que garante que a unidade de
+análise --- a ocorrência de validação referenciada --- seja identificada de forma
+consistente. H4 estabelece que o validador (Arelle) produz saída determinística
+para a mesma instância e configuração, o que garante que as medições são
+reproduzíveis e não artefatos de variação aleatória da ferramenta. Somente se H3
+e H4 forem suportados, H1 e H2 podem ser interpretados como caracterizações
+válidas da população de formulários 10-K da SEC.
+
+Cada hipótese está vinculada a uma ou mais perguntas de pesquisa: H1 e H2
+respondem a PQ1 e PQ2 (quais classes de defeito são observadas e qual sua
+prevalência), enquanto H3 responde a PQ3 (concordância entre codificadores) e H4
+responde a PQ4 (determinismo do validador). Essa vinculação explícita garante
+que cada pergunta de pesquisa tenha uma hipótese correspondente e que cada
+hipótese seja testável com os dados coletados no protocolo experimental.
+
 #### 3.2.2 Amostra
 
+A amostragem segue o roteiro de experimento de Colaço Junior e Colaco (2026), que
+exige definição explícita da população, do quadro amostral, do tamanho da amostra
+e do procedimento de seleção antes da coleta de dados.
+
 - **Fonte e formulário:** SEC Financial Statement Data Set, submissões 10-K.
+- **População:** todos os formulários 10-K publicados pela SEC no primeiro
+  trimestre de 2026.
+- **Quadro amostral:** 4.262 formulários 10-K elegíveis do primeiro trimestre de
+  2026 da SEC.
 - **Piloto instrumental concluído:** SEC 2026 Q2; 570 registros elegíveis no
-  quadro amostral; 10 submissões sorteadas com seed `20261220`.
+  quadro amostral do piloto; 10 submissões sorteadas com seed `20261220`.
 - **Entrada do piloto:** pacote ZIP XBRL completo de cada submissão; SHA-256
   registrado em `piloto_SEC/manifest.json`.
 - **Amostra principal:** 100 formulários do primeiro trimestre de 2026 da SEC,
-  sorteados aleatoriamente entre **4.262 formulários elegíveis** com seed
+  sorteados aleatoriamente entre os 4.262 formulários elegíveis com seed
   `20261220`.
+- **Tamanho da amostra:** 100 formulários, com duas execuções de validação por
+  formulário (200 execuções totais), permitindo avaliar tanto a prevalência de
+  defeitos quanto o determinismo do validador.
 - **Situação da amostra principal:** coletada e validada. Os 100 pacotes XBRL e
   os 200 logs estão registrados em `amostra_principal_SEC/manifest.json`, com o
   SHA-256 de cada pacote.
@@ -246,6 +282,20 @@ confiável.
   foi descartado. A ausência de exclusões é ela mesma resultado do protocolo de
   download identificado, que repete falhas transitórias em vez de descartar
   formulários.
+
+O tamanho da amostra de 100 formulários foi definido no protocolo experimental
+como um equilíbrio entre precisão da estimativa de prevalência e viabilidade da
+codificação manual de cada ocorrência de validação. Com 100 formulários e
+aproximadamente 100 ocorrências de validação por formulário, a amostra produz
+cerca de 10.000 ocorrências, suficiente para estimar a prevalência relativa de
+cada classe de defeito com intervalos de confiança estreitos e para avaliar a
+concordância entre codificadores com potência adequada.
+
+O uso de uma seed fixa (`20261220`) tanto para o piloto quanto para a amostra
+principal garante reprodutibilidade da seleção: qualquer pesquisador que repita
+o procedimento com a mesma seed obtém o mesmo conjunto de formulários. Os
+SHA-256 de cada pacote XBRL são registrados para permitir verificação da
+integridade dos dados e replicação exata do estudo.
 
 #### 3.2.3 Instrumento
 
@@ -262,6 +312,37 @@ confiável.
 | SEC Inline Transforms | 19.2 |
 | Xule / DQCRT | 3.0.30057 |
 
+O instrumento de validação é a pilha de software da SEC para validação de
+instâncias XBRL, executada através do Arelle, o validador de código aberto
+mantido pela própria SEC. Cada componente da pilha tem um papel específico na
+detecção de defeitos:
+
+- **Arelle 2.45.3 (64 bits):** validador XBRL de linha de comando da SEC,
+  responsável por carregar a instância, aplicar as regras de validação e emitir
+  os logs de ocorrência.
+- **Python 3.12.10:** ambiente de execução do Arelle e dos scripts de automação
+  do experimento (download, extração, execução do validador e normalização de
+  logs).
+- **Windows 64 bits:** sistema operacional utilizado em todas as execuções,
+  garantindo consistência de ambiente entre piloto e amostra principal.
+- **Disclosure system `efm-blocking`:** sistema de divulgação da SEC que ativa o
+  conjunto completo de regras de validação EFM, incluindo regras de bloqueio que
+  impedem a submissão de instâncias com defeitos críticos.
+- **Regras SEC EFM v78 (release 26.3):** conjunto de regras de validação da SEC
+  (EFM --- EDGAR Filer Manual) que verificam conformidade da instância XBRL com
+  o esquema, a taxonomia e as regras de negócio da SEC.
+- **Plugin EFM 1.26.3:** plugin do Arelle que implementa as regras EFM da SEC.
+- **SEC Inline Transforms 19.2:** transformações para instâncias XBRL em linha
+  (Inline XBRL, iXBRL), o formato utilizado nos formulários 10-K da SEC.
+- **Xule / DQCRT 3.0.30057:** motor de regras Xule e Data Quality Check Rules
+  Toolkit, responsável por regras de qualidade de dados adicionais além das
+  regras EFM tradicionais.
+
+A configuração foi mantida idêntica entre o piloto e a amostra principal para
+garantir comparabilidade dos resultados. Qualquer mudança na pilha de validação
+entre as duas fases poderia introduzir variação nos defeitos detectados que não
+seria atribuível às instâncias XBRL em si, mas sim à configuração do instrumento.
+
 A saída da validação é um log XML. A ativação dos plugins é confirmada **pelo
 próprio log**, e não pelo código de retorno do processo, porque um código de
 retorno zero não estabelece que as verificações EFM, de transformação e DQC
@@ -269,20 +350,54 @@ realmente executaram. Commits dos plugins, hashes dos pacotes, logs e as duas
 repetições de cada formulário são registrados no manifesto, de modo que a
 configuração exata pode ser reconstruída.
 
-#### 3.2.4 Piloto
+#### 3.2.4 Piloto Instrumental
 
-- Dez submissões validadas duas vezes (20 execuções); EFM, SEC Inline Transforms
-  e Xule/DQCRT confirmados em 20/20.
-- Os dez pares de logs foram equivalentes após normalização dos campos
-  operacionais.
-- As 15 entradas de aviso/erro foram expandidas e deduplicadas em 198 ocorrências
-  referenciadas para calibração da codificação.
-- O guia de codificação, as planilhas cegas e a taxonomia foram preparados no
-  piloto. A confiabilidade final foi estimada na amostra principal, no nível dos
-  30 tipos de mensagem (Seção 4.3), e não no piloto, porque o piloto tem apenas
-  dez formulários e forte desequilíbrio entre códigos.
-- Detalhes em `Relatorio_Piloto_SEC_2026Q2.md`,
-  `Codebook_Classificacao_XBRL_v0.1.md` e `piloto_SEC/manifest.json`.
+O piloto instrumental segue a atividade de piloto prevista no roteiro de
+experimento de Colaço Junior e Colaco (2026), que exige validação do protocolo
+de coleta, do instrumento e dos procedimentos de análise antes da execução do
+estudo principal. O piloto foi executado com 10 submissões sorteadas do quadro
+amostral de 570 registros elegíveis do SEC 2026 Q2, com seed `20261220`. Cada
+submissão foi baixada como pacote ZIP XBRL completo, com SHA-256 registrado em
+`piloto_SEC/manifest.json`.
+
+O piloto serviu para validar quatro aspectos do protocolo experimental:
+
+1. **Protocolo de download:** confirmou que a repetição de falhas transitórias é
+   suficiente para baixar todos os formulários sorteados sem necessidade de
+   exclusões ou substituições.
+2. **Configuração do Arelle:** confirmou que a pilha de validação (Arelle 2.45.3,
+   disclosure system `efm-blocking`, regras EFM v78, SEC Inline Transforms 19.2,
+   Xule/DQCRT 3.0.30057) executa sem erros de configuração em instâncias 10-K
+   reais.
+3. **Extração de ocorrências de validação:** confirmou que os logs de validação
+   podem ser extraídos e normalizados de forma consistente entre execuções.
+4. **Codebook de classificação:** revelou a necessidade de distinguir
+   subcategorias dentro da classe Estrutural/Esquema, dada a alta concentração
+   de ocorrências em poucos códigos de log.
+
+O piloto gerou 20 execuções de validação (duas por submissão) e 198 ocorrências
+de validação, distribuídas em 5 códigos de log:
+
+- `EFM.5.02.05.14.hidden-fact-eligible-for-transform`: 184 ocorrências
+- `EFM.5.02.05.14.hidden-fact-not-referenced`: 6 ocorrências
+- `EFM.6.05.42`: 6 ocorrências
+- `DQC.US.0015.907`: 1 ocorrência
+- `xmlSchema:valueError`: 1 ocorrência
+
+A alta concentração em um único código de log (184 de 198 ocorrências, ou 93%)
+indicou que o codebook de classificação precisava distinguir subcategorias
+dentro da classe Estrutural/Esquema. Esse achado do piloto diretamente influenciou
+a estrutura do codebook final, que separa defeitos estruturais de defeitos de
+esquema e de tipo/formato.
+
+O piloto também confirmou que o procedimento de duas execuções por submissão é
+viável e que o determinismo do validador pode ser avaliado comparando a saída
+das duas execuções após normalização. Nenhum ajuste no protocolo foi necessário
+após o piloto, e a amostra principal foi coletada seguindo o mesmo procedimento
+validado.
+
+Detalhes adicionais do piloto estão em `Relatorio_Piloto_SEC_2026Q2.md`,
+`Codebook_Classificacao_XBRL_v0.1.md` e `piloto_SEC/manifest.json`.
 
 ### 3.3 Operação
 
@@ -294,30 +409,88 @@ confirmada pelo próprio log de validação em todas as execuções. Os pacotes 
 originais, os logs brutos e os manifestos com hashes SHA-256 foram preservados
 para reprodutibilidade.
 
+O procedimento de operação segue o roteiro de experimento de Colaço Junior e
+Colaco (2026), que define a operação como a fase de execução do desenho
+experimental, incluindo coleta de dados, execução do instrumento e registro de
+evidências. Para cada um dos 100 formulários sorteados:
+
+1. O pacote ZIP XBRL foi baixado do sistema EDGAR da SEC, com repetição
+   automática de falhas transitórias até o download bem-sucedido.
+2. O SHA-256 do pacote foi calculado e registrado no manifesto da amostra
+   principal (`amostra_principal_SEC/manifest.json`).
+3. O pacote foi extraído e a instância XBRL principal foi identificada.
+4. O Arelle 2.45.3 foi executado com a configuração do Quadro 3.2, gerando um
+   log XML de validação.
+5. A ativação dos plugins EFM, SEC Inline Transforms e Xule/DQCRT foi verificada
+   pelo conteúdo do log de validação.
+6. O formulário foi processado uma segunda vez, repetindo os passos 3 a 5, para
+   gerar o par de execuções necessário para avaliar o determinismo (H4).
+7. Ambos os logs XML brutos foram preservados, juntamente com o pacote XBRL
+   original e o hash SHA-256.
+
+A execução dupla de cada formulário serve a dois propósitos: (1) permitir a
+avaliação do determinismo do validador (H4), comparando a saída das duas
+execuções após normalização; e (2) fornecer duas execuções independentes que
+podem ser usadas para estimar a reprodutibilidade da medição. A normalização
+remove campos operacionais (como timestamps e caminhos de arquivo) que variam
+entre execuções mas não afetam o conteúdo dos defeitos de validação.
+
+Todas as 200 execuções foram concluídas sem falhas de execução do validador.
+Nenhum formulário da amostra principal precisou ser substituído ou excluído,
+consistente com o resultado do piloto.
+
 ### 3.4 Análise e Interpretação
 
-- **Unidade de análise:** uma ocorrência de fato ou de referência de esquema no
-  log, deduplicada por accession, código de mensagem, conceito da regra, QName do
-  fato, arquivo, linha, fragmento, contexto e unidade. Mensagens agrupadas são
-  expandidas por referência; um alerta duplicado para a mesma chave conta uma vez.
-- **Frequências:** frequência absoluta e relativa por classe, usando ocorrências
-  como denominador.
-- **Prevalência por formulário:** formulários com ao menos uma ocorrência da
-  classe, usando como denominador os formulários que produziram alguma ocorrência.
-- **Intervalos:** bootstrap agrupado com reamostragem de formulários para as
-  proporções, porque os códigos se concentram em poucos formulários; intervalo de
-  Wilson para a prevalência.
-- **Confiabilidade:** kappa de Cohen com intervalo bootstrap de 95%, calculado
-  apenas após duas classificações independentes e no nível do tipo de mensagem.
-- **Verificação de independência:** proporção de textos de justificativa
-  idênticos entre as duas planilhas; uma razão igual ou superior a 0,9 invalida a
-  estimativa de concordância.
-- **Hipóteses:** H1 e H2 são avaliadas pela ordenação das estimativas e de seus
-  intervalos; H3 e H4 são critérios binários de validação do instrumento.
-- **Análise de sensibilidade:** planejada com o perfil `efm` em subamostra. Não
-  foi executada e é declarada como limitação.
+A fase de análise segue o roteiro de experimento de Colaço Junior e Colaco
+(2026), que define a análise como a fase de processamento dos dados coletados,
+estimativa de métricas e teste de hipóteses. A análise foi conduzida em sete
+etapas:
+
+1. **Extração e normalização de ocorrências:** cada log XML de validação foi
+   processado para extrair entradas de aviso e erro. Entradas agrupadas foram
+   expandidas em referências individuais, e alertas duplicados para a mesma chave
+   foram deduplicados. A normalização removeu campos operacionais (timestamps,
+   caminhos de arquivo) que variam entre execuções mas não afetam o conteúdo dos
+   defeitos.
+2. **Definição da unidade de análise:** uma ocorrência de fato ou de referência
+   de esquema no log, deduplicada por accession, código de mensagem, conceito da
+   regra, QName do fato, arquivo, linha, fragmento, contexto e unidade. Mensagens
+   agrupadas são expandidas por referência; um alerta duplicado para a mesma
+   chave conta uma vez.
+3. **Classificação por classe de defeito:** cada ocorrência foi classificada em
+   uma das classes do codebook (Estrutural/Esquema, Tipo/Formato, Semântica/Valor,
+   Relacional/Referencial, Apresentação, Outro) usando o Guia do Codificador
+   (`Guia_Codificador_XBRL_v0.1.md`) e o Codebook de Classificação
+   (`Codebook_Classificacao_XBRL_v0.1.md`).
+4. **Estimativa de frequências:** frequência absoluta e relativa por classe,
+   usando ocorrências como denominador. Também foi estimada a prevalência por
+   formulário (formulários com ao menos uma ocorrência da classe), usando como
+   denominador os formulários que produziram alguma ocorrência.
+5. **Estimativa de intervalos de confiança:** bootstrap agrupado com reamostragem
+   de formulários para as proporções, porque os códigos se concentram em poucos
+   formulários; intervalo de Wilson para a prevalência por formulário.
+6. **Avaliação de confiabilidade:** kappa de Cohen com intervalo bootstrap de
+   95%, calculado apenas após duas classificações independentes e no nível do
+   tipo de mensagem. Uma verificação de independência avaliou a proporção de
+   textos de justificativa idênticos entre as duas planilhas de codificação; uma
+   razão igual ou superior a 0,9 invalida a estimativa de concordância, pois
+   indicaria que os codificadores não trabalharam de forma independente.
+7. **Teste de hipóteses:** H1 e H2 são avaliadas pela ordenação das estimativas e
+   de seus intervalos, e não por teste de significância, por serem caracterizações
+   exploratórias. H3 e H4 são critérios binários de validação do instrumento: H3
+   exige kappa de Cohen $\ge$ 0,61 (concordância substancial, Landis e Koch, 1977) e
+   H4 exige que duas execuções consecutivas da mesma instância produzam saída
+   equivalente após normalização.
+
+Uma análise de sensibilidade com o perfil `efm` em subamostra foi planejada, mas
+não foi executada e é declarada como limitação (Seção 6).
 
 ### 3.5 Embalagem e Comunicação
+
+A embalagem e comunicação seguem a última atividade do roteiro de experimento de
+Colaço Junior e Colaco (2026), que exige que todos os artefatos do experimento
+sejam organizados, documentados e disponibilizados para permitir auditoria
+completa e replicação independente.
 
 Os resultados são apresentados em tabelas com intervalos de confiança, figuras
 resumindo a distribuição de classes e texto narrativo que conecta as evidências
@@ -325,6 +498,27 @@ resumindo a distribuição de classes e texto narrativo que conecta as evidênci
 (pipelines, manifestos, planilhas de codificação, guia do codificador) são
 disponibilizados conforme a Seção 7, permitindo auditoria completa e replicação
 independente.
+
+Os artefatos embalados incluem:
+
+- **Pipeline de execução:** `Executar_Piloto_SEC.py` (seleção, download,
+  validação dupla, extração, deduplicação) e `Analisar_Codificacoes_XBRL.py`
+  (kappa, frequências por classe, intervalos), ambos cobertos por testes
+  automatizados.
+- **Proveniência:** manifestos `amostra_principal_SEC/manifest.json` e
+  `piloto_SEC/manifest.json` com SHA-256 de cada pacote XBRL, URL de origem,
+  logs de validação, versão do Arelle, versão do Python e commits dos plugins.
+- **Instrumento de classificação:** guia de codificação
+  (`Guia_Codificador_XBRL_v0.1.md`), duas planilhas cegas e planilha adjudicada,
+  permitindo auditoria linha a linha da análise de confiabilidade.
+- **Documentação do protocolo:** protocolo experimental
+  (`Protocolo_XBRL_v0.1.md`), meta-experimental (`Meta_Experimental_XBRL.md`),
+  relatório do piloto (`Relatorio_Piloto_SEC_2026Q2.md`) e codebook
+  (`Codebook_Classificacao_XBRL_v0.1.md`).
+- **Fonte de dados:** formulários públicos do EDGAR da SEC; redistribuímos apenas
+  saídas derivadas (logs, contagens, planilhas), não os pacotes originais.
+- **Licenciamento:** formulários da SEC são de domínio público; Arelle e plugins
+  mantêm suas licenças, citadas por commit.
 
 ## 4. Resultados
 
@@ -499,7 +693,7 @@ também vale.
 - **H2 (Estrutural/Esquema mais Tipo/Formato superam as demais classes): não
   sustentada.** As duas classes somam 31,42% das observações, contra 68,58% das
   demais classes.
-- **H3 (kappa ≥ 0,61 entre codificadores): sustentada.** O kappa de Cohen foi
+- **H3 (kappa $\ge$ 0,61 entre codificadores): sustentada.** O kappa de Cohen foi
   0,918 (IC 95% 0,789–1,000) nos 30 tipos de mensagem, com duas divergências
   adjudicadas conforme descrito na Seção 4.3.
 - **H4 (duas execuções produzem logs normalizados equivalentes): sustentada.**

@@ -20,19 +20,6 @@
 
 ---
 
-## 2. Objetivos e Questões de Pesquisa
-
-**Finalidade (primazia): Caracterizar** — descrever e classificar tipos, frequência e distribuição de defeitos de validação em instâncias XBRL publicadas.
-**Foco do piloto:** 1 jurisdição (SEC), 1 trimestre, formulários 10-K.
-
-| ID | Questão de Pesquisa | Hipótese associada |
-|----|---------------------|--------------------|
-| **RQ1** | Quais classes de defeito ocorrem e com que frequência? | H1, H2 |
-| **RQ2** | A classificação é estável e reprodutível entre codificadores? | H3 |
-| **RQ3** | O instrumento (Arelle) produz saída determinística? | H4 |
-
----
-
 ## 3. Hipóteses
 
 | ID | Hipótese | Tipo |
@@ -80,7 +67,7 @@ Definidas na seção 3 (H1–H4).
 | **Amostragem** | Censitária no trimestre (todas as 10-K disponíveis no Data Set) ou aleatória simples (n=100) |
 | **Unidade de análise** | Defeito individual (ocorrência) |
 
-### 5.5 Instrumentação *(entregável principal desta etapa)*
+### 5.2 Instrumentação *(entregável principal desta etapa)*
 
 | Componente | Especificação |
 |------------|---------------|
@@ -109,6 +96,17 @@ Definidas na seção 3 (H1–H4).
 | **5. Mapeamento estável** | `messageCode` → classe estável entre codificadores (κ ≥ 0,61 no mapeamento) |
 
 > **Critério de parada:** Se qualquer critério falhar → **não prosseguir para coleta**; redesenhar instrumento/taxonomia.
+
+---
+
+## 7. Ameaças à Validade (Resumo)
+
+| Ameaça | Mitigação |
+|--------|-----------|
+| **Construção**: instrumento mede o quê? | Validação prévia (determinismo, κ, cobertura classes) |
+| **Interna**: só vê instâncias aceitas | Declarar: "mede conformidade residual, não qualidade total" |
+| **Externa**: só SEC, 1 trimestre | Declarar escopo; replicabilidade para outras jurisdições |
+| **Conclusão**: κ baixo invalida? | Se κ < 0,41 → redesenhar taxonomia; não prosseguir |
 
 ---
 
