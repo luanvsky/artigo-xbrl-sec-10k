@@ -1,56 +1,58 @@
 % ============================================================
-% Template para submissão ao SBSI 2026 (baseado no template SBC)
-% ============================================================
-% Instruções:
-% 1. Baixe o template oficial do SBSI 2026 em: https://sbsi2026.sbc.org.br
-% 2. Substitua este arquivo pelo template oficial (sbc-template.cls + sbc.bst)
-% 3. Este arquivo serve como base para migração do conteúdo
+% SBSI submission -- official SBC template applied 2026-12-11
+% Template provided by Victor (modelosparapublicaodeartigos.zip):
+% sbc-template.sty + sbc.bst + caption2.sty beside this file.
+% The SBC template is a package over the article class (12pt),
+% there is no sbc-template.cls. Provisional \inst/\address
+% definitions removed; real template commands used below.
+% References kept as embedded numbered thebibliography [1]--[24]:
+% the text cites author-year in plain text (no \cite), so
+% \bibliography would generate an empty list.
 % ============================================================
 
-\documentclass[10pt,a4paper]{article}  % Substituir por: \documentclass[10pt,a4paper]{sbc-template}
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage[T1]{fontenc}
-\usepackage{graphicx}
+\usepackage{graphicx,url}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{hyperref}
-\usepackage{caption}
 \usepackage{listings}
 \usepackage{xcolor}
+% hyperref omitted: not used by the SBC template example
 
-% --- Definicoes minimas para compilar com a classe article (sem sbc-template.cls) ---
-% Remover este bloco ao migrar para o template oficial SBSI/SBC.
-\providecommand{\inst}[1]{\textsuperscript{#1}}
-\makeatletter
-\newcommand{\@sbsiaddress}{}
-\newcommand{\address}[1]{\renewcommand{\@sbsiaddress}{#1}}
-\let\sbsioldmaketitle\maketitle
-\renewcommand{\maketitle}{\sbsioldmaketitle\begin{center}{\def\and{\\}\@sbsiaddress}\end{center}}
-\makeatother
-\newenvironment{keywords}{\par\noindent\textbf{Palavras-chave:} }{\par}
-% --- fim das definicoes minimas ---
+\sloppy
 
+% The SBC template defines abstract/resumo but no keywords
+% environment; minimal definition in the same indented style.
+\newenvironment{keywords}{%
+  \list{}{\advance\topsep by6pt\relax
+  \leftmargin=0.8cm
+  \labelwidth=0pt
+  \listparindent=0pt
+  \itemindent\listparindent
+  \rightmargin\leftmargin}\item[\hskip\labelsep
+                                \bfseries Palavras-chave:]}%
+  {\endlist}
 
-% ============================================================
-% METADADOS DO ARTIGO
-% ============================================================
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\codecell}[1]{#1}
+\setlength{\emergencystretch}{3em}
+
 \title{Caracterização Empírica de Defeitos de Validação XBRL em Formulários 10-K da SEC (U.S. Securities and Exchange Commission)}
 
-\author{
-  Victor Cesar Santos de Melo\inst{1}
-  \and
-  Fabio Gomes Rocha\inst{2}
-  \and
-  Methanias Colaco Junior\inst{2}
-}
+\author{Victor Cesar Santos de Melo\inst{1}, Fabio Gomes Rocha\inst{2}, Methanias Colaco Junior\inst{2}}
 
-\address{
-  \inst{1} Instituição do Autor 1 -- victor.melo@email.com
-  \and
-  \inst{2} Universidade Federal de Sergipe -- \{fabio.rocha,methanias.colaco\}@ufs.br
+\address{Instituição do Autor 1
+\nextinstitute
+  Universidade Federal de Sergipe
+  \email{victor.melo@email.com, gomesrocha@gmail.com, mjrse@hotmail.com}
 }
 
 % ============================================================
@@ -61,11 +63,41 @@
 \maketitle
 
 % ============================================================
-% RESUMO E PALAVRAS-CHAVE
+% ABSTRACT, RESUMO E PALAVRAS-CHAVE (ordem do exemplo do template SBC)
 % ============================================================
 \begin{abstract}
-Formulários XBRL são artefatos legíveis por máquina validados por motores de regras antes da publicação, mas os defeitos de validação residuais que sobrevivem a essas verificações não foram caracterizados quantitativamente. Este estudo mede quais classes de achados de validação permanecem em formulários 10-K da SEC e como se distribuem entre os formulários. Validamos 100 formulários 10-K sorteados aleatoriamente do primeiro trimestre de 2026 com o Arelle 2.45.3 sob o disclosure system \texttt{efm-blocking} da SEC, em conjunto com os plugins EFM, SEC Inline Transforms e Xule/DQCRT, executando cada formulário duas vezes para testar determinismo. Dois codificadores classificaram independentemente os 30 tipos de mensagem produzidos pelo validador em uma taxonomia de onze classes (kappa = 0,918; IC 95\% 0,789--1,000) e as divergências foram adjudicadas. As 200 execuções ativaram os três plugins em todos os casos, e 99 dos 100 pares de formulários produziram logs equivalentes após normalização. A primeira execução gerou 4.547 entradas de aviso/erro, que se expandiram em 10.764 ocorrências referenciadas; 96 formulários continham ao menos uma. Achados estruturais/esquema lideram a contagem de ocorrências (31,40\%), seguidos por dimensionais (30,04\%), de conceito/versão de taxonomia (24,60\%) e de exposição Inline XBRL (13,72\%). No nível do formulário a ordem se inverte: exposição Inline XBRL afeta 86,46\% dos formulários e conceito/versão de taxonomia 78,12\%, enquanto achados estruturais alcançam apenas 9,38\%. Quatro códigos concentrados em três formulários respondem por 60,0\% de todas as ocorrências, de modo que contagens por ocorrência descrevem poucos emissores ruidosos e não a população. Contribuímos com um pipeline reprodutível de medição, um procedimento auditável de classificação de códigos e evidência de que frequência por ocorrência e prevalência por formulário respondem a perguntas diferentes sobre defeitos de validação XBRL.
+XBRL filings are machine-readable artifacts validated by rule engines
+before publication, yet the residual validation defects that survive
+these checks have not been quantitatively characterized. This study
+measures which classes of validation findings remain in SEC 10-K filings
+and how they distribute across filings. We validated 100 randomly
+sampled 10-K filings from Q1 2026 using Arelle 2.45.3 under the SEC's
+\texttt{efm-blocking} disclosure system, together with the EFM, SEC
+Inline Transforms, and Xule/DQCRT plugins, executing each filing twice
+to test determinism. Two coders independently classified the 30 message
+types produced by the validator into a taxonomy of eleven classes (kappa
+= 0.918; 95\% CI 0.789--1.000) and disagreements were adjudicated. All
+200 executions activated the three plugins, and 99 of 100 filing pairs
+produced equivalent logs after normalization. The first execution
+generated 4,547 warning/error log entries, which expanded into 10,764
+referenced occurrences; 96 filings contained at least one.
+Structural/Schema findings lead the occurrence count (31.40\%), followed
+by Dimensional (30.04\%), Taxonomy Concept/Version (24.60\%), and Inline
+XBRL Presentation (13.72\%). At the filing level the order reverses:
+Inline XBRL Presentation affects 86.46\% of filings and Taxonomy
+Concept/Version 78.12\%, while Structural/Schema reaches only 9.38\%.
+Four codes concentrated in three filings account for 60.0\% of all
+occurrences, so occurrence counts describe a few noisy filers rather
+than the population. We contribute a reproducible measurement pipeline,
+an auditable code classification procedure, and evidence that occurrence
+frequency and filing prevalence answer different questions about XBRL
+validation defects.
+
 \end{abstract}
+
+\begin{resumo}
+Formulários XBRL são artefatos legíveis por máquina validados por motores de regras antes da publicação, mas os defeitos de validação residuais que sobrevivem a essas verificações não foram caracterizados quantitativamente. Este estudo mede quais classes de achados de validação permanecem em formulários 10-K da SEC e como se distribuem entre os formulários. Validamos 100 formulários 10-K sorteados aleatoriamente do primeiro trimestre de 2026 com o Arelle 2.45.3 sob o disclosure system \texttt{efm-blocking} da SEC, em conjunto com os plugins EFM, SEC Inline Transforms e Xule/DQCRT, executando cada formulário duas vezes para testar determinismo. Dois codificadores classificaram independentemente os 30 tipos de mensagem produzidos pelo validador em uma taxonomia de onze classes (kappa = 0,918; IC 95\% 0,789--1,000) e as divergências foram adjudicadas. As 200 execuções ativaram os três plugins em todos os casos, e 99 dos 100 pares de formulários produziram logs equivalentes após normalização. A primeira execução gerou 4.547 entradas de aviso/erro, que se expandiram em 10.764 ocorrências referenciadas; 96 formulários continham ao menos uma. Achados estruturais/esquema lideram a contagem de ocorrências (31,40\%), seguidos por dimensionais (30,04\%), de conceito/versão de taxonomia (24,60\%) e de exposição Inline XBRL (13,72\%). No nível do formulário a ordem se inverte: exposição Inline XBRL afeta 86,46\% dos formulários e conceito/versão de taxonomia 78,12\%, enquanto achados estruturais alcançam apenas 9,38\%. Quatro códigos concentrados em três formulários respondem por 60,0\% de todas as ocorrências, de modo que contagens por ocorrência descrevem poucos emissores ruidosos e não a população. Contribuímos com um pipeline reprodutível de medição, um procedimento auditável de classificação de códigos e evidência de que frequência por ocorrência e prevalência por formulário respondem a perguntas diferentes sobre defeitos de validação XBRL.
+\end{resumo}
 
 \begin{keywords}
 XBRL, SEC, EFM, Arelle, engenharia de software empírica, defeitos de validação
