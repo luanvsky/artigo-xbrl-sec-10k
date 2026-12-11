@@ -225,8 +225,8 @@ protocolo experimental.
 | PQ2 | Qual a prevalência absoluta e relativa de cada classe? |
 | PQ3 | A classificação alcança concordância substancial entre dois codificadores? |
 | PQ4 | O Arelle produz resultados determinísticos para a mesma instância e configuração? |
-| H1 | Estrutural/Esquema é a classe mais prevalente. |
-| H2 | A soma de Estrutural/Esquema e Tipo/Formato supera a soma das demais classes. |
+| H1 | Estrutural/Esquema (`ESTRUTURA_SCHEMA`) é a classe mais prevalente. |
+| H2 | A soma de Estrutural/Esquema (`ESTRUTURA_SCHEMA`) e Tipo/Formato (`TIPO_FORMATO`) supera a soma das demais classes. |
 | H3 | A concordância entre dois codificadores alcança kappa de Cohen $\ge$ 0,61. |
 | H4 | Duas execuções consecutivas da mesma instância produzem saída equivalente após normalização. |
 
@@ -396,6 +396,14 @@ das duas execuções após normalização. Nenhum ajuste no protocolo foi necess
 após o piloto, e a amostra principal foi coletada seguindo o mesmo procedimento
 validado.
 
+O piloto utilizou um conjunto independente de 10 submissões do segundo trimestre
+de 2026 (570 registros elegíveis), e não uma subamostra da amostra principal do
+primeiro trimestre de 2026 (4.262 elegíveis). Por ser instrumental — calibrar o
+protocolo e o codebook antes do estudo principal, com a mesma configuração de
+validação e a mesma seed —, a diferença de trimestre não afeta as estimativas da
+amostra principal, e os resultados do piloto não foram agregados aos do estudo
+principal.
+
 Detalhes adicionais do piloto estão em `Relatorio_Piloto_SEC_2026Q2.md`,
 `Codebook_Classificacao_XBRL_v0.1.md` e `piloto_SEC/manifest.json`.
 
@@ -457,11 +465,14 @@ etapas:
    regra, QName do fato, arquivo, linha, fragmento, contexto e unidade. Mensagens
    agrupadas são expandidas por referência; um alerta duplicado para a mesma
    chave conta uma vez.
-3. **Classificação por classe de defeito:** cada ocorrência foi classificada em
-   uma das classes do codebook (Estrutural/Esquema, Tipo/Formato, Semântica/Valor,
-   Relacional/Referencial, Apresentação, Outro) usando o Guia do Codificador
-   (`Guia_Codificador_XBRL_v0.1.md`) e o Codebook de Classificação
-   (`Codebook_Classificacao_XBRL_v0.1.md`).
+3. **Classificação por classe de defeito:** cada ocorrência foi classificada em uma
+   das onze classes do codebook — `ESTRUTURA_SCHEMA`, `DIMENSIONAL`,
+   `TAXONOMIA_CONCEITO`, `IXBRL_EXIBICAO`, `CALCULO`, `REGRA_SEMANTICA`,
+   `CONSISTENCIA`, `TIPO_FORMATO`, `FORMULA`, `EXTENSAO` e `NAO_CLASSIFICAVEL` —
+   usando o Guia do Codificador (`Guia_Codificador_XBRL_v0.1.md`) e o Codebook de
+   Classificação (`Codebook_Classificacao_XBRL_v0.1.md`). Três classes (`FORMULA`,
+   `EXTENSAO`, `NAO_CLASSIFICAVEL`) não tiveram ocorrências na amostra principal
+   (Quadro 4.4).
 4. **Estimativa de frequências:** frequência absoluta e relativa por classe,
    usando ocorrências como denominador. Também foi estimada a prevalência por
    formulário (formulários com ao menos uma ocorrência da classe), usando como
@@ -528,6 +539,9 @@ O piloto cobriu 10 submissões 10-K da SEC do segundo trimestre de 2026. O Arell
 completou duas execuções por submissão, e os logs confirmaram EFM, SEC Inline
 Transforms e Xule/DQCRT nas 20 execuções. Os 10 pares foram equivalentes após
 normalização.
+
+O piloto é um conjunto independente de calibração do segundo trimestre de 2026;
+seus resultados não foram agregados à amostra principal do primeiro trimestre.
 
 A primeira execução produziu 15 entradas de aviso/erro (14 avisos e um erro).
 Separar as entradas agrupadas em referências individuais e deduplicar alertas
@@ -1032,7 +1046,9 @@ DATA QUALITY COMMITTEE. **dqc_us_rules** (Commit 819f102) [Software]. 2026.
 Disponível em: https://github.com/DataQualityCommittee/dqc_us_rules.
 
 U.S. SECURITIES AND EXCHANGE COMMISSION. **EDGAR Filer Manual, Volume II: EDGAR
-filing**, Release 26.3 (EFM v78). Washington, DC: SEC, 2026.
+filing**, Release 26.3 (EFM v78). Washington, DC: SEC, 2026. Disponível em:
+https://www.sec.gov/files/edgar/filermanual/edgarfm-vol2-v78.pdf. Acesso em:
+9 dez. 2026.
 
 U.S. SECURITIES AND EXCHANGE COMMISSION. **Structured data: XBRL and Inline XBRL
 resources**. 2026. Disponível em:
@@ -1043,15 +1059,3 @@ Disponível em: https://www.sec.gov/os/accessing-edgar-data.
 
 XBRL US. **XULE: An open-source XBRL rule processor**. 2026. Disponível em:
 https://xbrl.us/xule/.
-
----
-
-**Nota ao autor:** as referências acadêmicas foram transcritas da lista
-bibliográfica do artigo base (Skrypnyk & Ivanovych, 2026) e conferidas no PDF
-`INTEGRATION OF XBRL TECHNOLOGY IN PUBLIC SECTOR.pdf`. As fontes técnicas foram
-verificadas em 27/11/2026: os repositórios e as páginas do XBRL US e da SEC
-responderam HTTP 200. O PDF do EDGAR Filer Manual não pôde ser verificado por
-bloqueio automatizado do site da SEC; a versão citada (Release 26.3, EFM v78) vem
-do manifesto da execução, que registra o commit `4891c4c` do plugin Arelle-EDGAR
-correspondente a `edgar26.3`. Antes de submeter, confirme a URL direta do manual e
-a data de acesso. O campo de financiamento precisa ser preenchido.

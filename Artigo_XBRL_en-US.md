@@ -102,8 +102,8 @@ Four research questions and four hypotheses were fixed a priori in the experimen
 | RQ2 | What is the absolute and relative prevalence of each class? |
 | RQ3 | Does classification achieve substantial agreement between two coders? |
 | RQ4 | Does Arelle produce deterministic results for the same instance and configuration? |
-| H1 | Structural/Schema is the most prevalent class. |
-| H2 | The sum of Structural/Schema and Type/Format exceeds the sum of the remaining classes. |
+| H1 | Structural/Schema (`ESTRUTURA_SCHEMA`) is the most prevalent class. |
+| H2 | The sum of Structural/Schema (`ESTRUTURA_SCHEMA`) and Type/Format (`TIPO_FORMATO`) exceeds the sum of the remaining classes. |
 | H3 | Agreement between two coders achieves Cohen's kappa ≥ 0.61. |
 | H4 | Two consecutive executions of the same instance produce equivalent output after normalization. |
 
@@ -184,6 +184,8 @@ The high concentration in a single log code (184 of 198 occurrences, or 93%) ind
 
 The pilot also confirmed that the two-executions-per-submission procedure is feasible and that validator determinism can be assessed by comparing the two executions' output after normalization. No protocol adjustment was needed after the pilot, and the main sample was collected following the same validated procedure.
 
+The pilot used an independent set of 10 submissions from the second quarter of 2026 (570 eligible records), not a subsample of the main sample from the first quarter of 2026 (4,262 eligible records). Because it was instrumental — calibrating the protocol and the codebook before the main study, with the same validation configuration and the same seed — the difference in quarters does not affect the main sample estimates, and the pilot results were not aggregated with those of the main study.
+
 Additional pilot details are in `Relatorio_Piloto_SEC_2026Q2.md`, `Codebook_Classificacao_XBRL_v0.1.md`, and `piloto_SEC/manifest.json`.
 
 ### 3.3 Operation
@@ -210,7 +212,7 @@ The analysis phase follows the experiment script of Colaço Junior and Colaco (2
 
 1. **Occurrence extraction and normalization:** each validation XML log was processed to extract warning and error entries. Grouped entries were expanded into individual references, and duplicate alerts for the same key were deduplicated. Normalization removed operational fields (timestamps, file paths) that vary between executions but do not affect defect content.
 2. **Analysis unit definition:** a fact or schema reference occurrence in the log, deduplicated by accession, message code, rule concept, fact QName, file, line, fragment, context, and unit. Grouped messages are expanded by reference; a duplicate alert for the same key counts once.
-3. **Classification by defect class:** each occurrence was classified into one of the codebook classes (Structural/Schema, Type/Format, Semantic/Value, Relational/Referential, Presentation, Other) using the Coder Guide (`Guia_Codificador_XBRL_v0.1.md`) and Classification Codebook (`Codebook_Classificacao_XBRL_v0.1.md`).
+3. **Classification by defect class:** each occurrence was classified into one of the eleven classes of the codebook — `ESTRUTURA_SCHEMA`, `DIMENSIONAL`, `TAXONOMIA_CONCEITO`, `IXBRL_EXIBICAO`, `CALCULO`, `REGRA_SEMANTICA`, `CONSISTENCIA`, `TIPO_FORMATO`, `FORMULA`, `EXTENSAO`, and `NAO_CLASSIFICAVEL` — using the Coder Guide (`Guia_Codificador_XBRL_v0.1.md`) and Classification Codebook (`Codebook_Classificacao_XBRL_v0.1.md`). Three classes (`FORMULA`, `EXTENSAO`, `NAO_CLASSIFICAVEL`) had no occurrences in the main sample (Table 4.4).
 4. **Frequency estimation:** absolute and relative frequency per class, using occurrences as denominator. Filing prevalence (filings with at least one occurrence of the class) was also estimated, using filings that produced any occurrence as denominator.
 5. **Confidence interval estimation:** clustered bootstrap with filing resampling for proportions, because codes concentrate in few filings; Wilson interval for filing prevalence.
 6. **Reliability assessment:** Cohen's kappa with 95% bootstrap CI, computed only after two independent classifications and at the message-type level. An independence check assessed the proportion of identical justification texts between the two coding spreadsheets; a ratio ≥ 0.9 invalidates the agreement estimate, as it would indicate coders did not work independently.
@@ -238,6 +240,8 @@ Packaged artifacts include:
 ### 4.1 Instrumental Pilot
 
 The pilot covered 10 SEC 10-K submissions from Q2 2026. Arelle completed two executions per submission, and logs confirmed EFM, SEC Inline Transforms, and Xule/DQCRT in all 20 executions. The 10 pairs were equivalent after normalization.
+
+The pilot is an independent calibration set from the second quarter of 2026; its results were not aggregated with the main sample from the first quarter.
 
 The first execution produced 15 warning/error log entries (14 warnings, 1 error). Separating grouped entries into individual references and deduplicating identical alerts yielded 198 candidate observations: 184 hidden facts eligible for transformation, 6 hidden facts without reference, 6 deprecated concept uses, 1 DQC negative value occurrence, and 1 schema namespace import error. These are validator observations, not human-confirmed defect classes.
 
@@ -484,14 +488,10 @@ DATA QUALITY COMMITTEE. **US GAAP financial reporting taxonomy rules and guidanc
 
 DATA QUALITY COMMITTEE. **dqc_us_rules** (Commit 819f102) [Software]. 2026. Available at: https://github.com/DataQualityCommittee/dqc_us_rules.
 
-U.S. SECURITIES AND EXCHANGE COMMISSION. **EDGAR Filer Manual, Volume II: EDGAR filing**, Release 26.3 (EFM v78). Washington, DC: SEC, 2026.
+U.S. SECURITIES AND EXCHANGE COMMISSION. **EDGAR Filer Manual, Volume II: EDGAR filing**, Release 26.3 (EFM v78). Washington, DC: SEC, 2026. Available at: https://www.sec.gov/files/edgar/filermanual/edgarfm-vol2-v78.pdf. Accessed: Dec 9, 2026.
 
 U.S. SECURITIES AND EXCHANGE COMMISSION. **Structured data: XBRL and Inline XBRL resources**. 2026. Available at: https://www.sec.gov/data-research/structured-data.
 
 U.S. SECURITIES AND EXCHANGE COMMISSION. **Accessing EDGAR data**. 2026. Available at: https://www.sec.gov/os/accessing-edgar-data.
 
 XBRL US. **XULE: An open-source XBRL rule processor**. 2026. Available at: https://xbrl.us/xule/.
-
----
-
-**Author note:** academic references were transcribed from the base article's bibliography (Skrypnyk & Ivanovych, 2026) and verified against the PDF `INTEGRATION OF XBRL TECHNOLOGY IN PUBLIC SECTOR.pdf`. Technical sources were verified on 11/27/2026: repositories and XBRL US and SEC pages responded HTTP 200. The EDGAR Filer Manual PDF could not be verified due to automated blocking by the SEC site; the cited version (Release 26.3, EFM v78) comes from the execution manifest, which records the Arelle-EDGAR plugin commit `4891c4c` corresponding to `edgar26.3`. Before submission, confirm the direct manual URL and access date. The funding field needs to be completed.
